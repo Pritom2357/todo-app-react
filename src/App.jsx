@@ -4,7 +4,7 @@ import { TodoProvider } from './context';
 import { TodoForm, TodoItem } from './components';
 
 function App() {
-  const [todos, setTodos] = useState([]);
+  const [todos, setTodos] = useState(() => JSON.parse(localStorage.getItem("todos")) || []);
   const [showCompleted, setShowCompleted] = useState(true);
 
   const addTodo=(todo)=>{
@@ -24,13 +24,6 @@ function App() {
       prevTodo.id===id ? {...prevTodo, completed:!prevTodo.completed} : prevTodo
     ));
   }
-
-  useEffect(()=>{
-    const saved = JSON.parse(localStorage.getItem("todos"));
-    if(saved && saved.length>0){
-      setTodos(saved);
-    }
-  }, [])
 
   useEffect(()=>{
     localStorage.setItem("todos", JSON.stringify(todos));
